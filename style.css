@@ -1,0 +1,17 @@
+body { font: 16px Arial, sans-serif; color: #222; max-width: 800px; margin: 30px auto; padding: 0 16px; line-height: 1.5; }
+nav, header, .buttons { text-align: center; }
+a { color: #365d83; }
+h1 { font-size: 26px; margin: 25px 0 6px; }
+h2 { font-size: 19px; }
+button { margin: 3px; padding: 5px 12px; cursor: pointer; }
+button[aria-pressed="true"] { font-weight: bold; background: #dce5ed; }
+#chart { overflow-x: auto; }
+#chart svg { display: block; margin: auto; }
+.axis path, .axis line { fill: none; stroke: #777; shape-rendering: crispEdges; }
+.axis text { font-size: 12px; }
+figure { margin: 16px 0; }
+figure img { max-width: 100%; }
+figcaption, .source { font-size: 13px; }
+iframe { width: 100%; aspect-ratio: 16/9; border: 0; }
+
+.author { margin: 0 0 12px; font-size: 15px; color: #555; }

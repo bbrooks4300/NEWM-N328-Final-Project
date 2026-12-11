@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Documentation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav><a href="index.html">Visualization</a> | <a href="documentation.html">Documentation</a></nav>
+<h1>Documentation</h1>
+<p class="author">Brooke Brooks</p>
+<h2>Introduction</h2>
+<p>How have populations of the former Soviet republics changed since 1990? This project compares population estimates for 15 countries in 1990, 2000, 2015 and 2023. The dataset has five attributes: country and population for each of the four years.</p>
+<p>Source: <a href="https://databank.worldbank.org/Population-(total)/id/45071ccf">World Bank, Population, total</a> (<a href="population.csv">prepared CSV</a>). 1990 is the baseline before the dissolution of the Soviet Union in 1991.</p>
+<h2>Design process</h2>
+<p>The first design considered a larger dataset with more controls and a separate percentage-change view. This version uses only four years and four buttons, so the viewer can compare the same countries without having to learn several controls.</p>
+<p>Another possible design was a line chart, but a horizontal bar chart makes comparisons between countries at a selected point in time straightforward. The chart uses D3 to parse CSV text, place countries on the vertical axis and map populations to bar widths. The embedded CSV is a copy of the downloadable data so the page can also work offline.</p>
+<figure><img src="mockup.webp" alt="Hand-drawn horizontal bar chart mockup with the former Soviet republics on the vertical axis and population in millions on the horizontal axis" style="width:100%;max-width:640px;height:auto"><figcaption>Design mockup showing the proposed horizontal bar chart layout.</figcaption></figure>
+<h2>Design rationale</h2>
+<p>Country names are arranged alphabetically and remain in the same position for all years. The horizontal axis remains fixed at zero to 150 million, so changes in bar length reflect changes in population rather than changes in scale. All bars use the same blue color because color does not represent another variable. Hovering over a bar reveals the exact population.</p>
+<h2>Findings</h2>
+<p>Comparing 1990 with 2023 shows that Russia remains the largest country by population in the dataset, while its population fell from approximately 148 million to 144 million. Ukraine's population fell from approximately 52 million to 38 million, whereas Uzbekistan's increased from approximately 20 million to 36 million. These comparisons show that countries followed different demographic paths.</p>
+<figure><img src="1990.png" alt="Bar chart for 1990"><figcaption>Population in 1990.</figcaption></figure>
+<figure><img src="2023.png" alt="Bar chart for 2023"><figcaption>Population in 2023.</figcaption></figure>
+<p>These figures are population estimates at selected dates. The chart does not explain the causes of the changes or show fluctuations between those dates.</p>
+<h2>Video demonstration</h2>
+<iframe src="https://www.youtube.com/embed/MciXb5NLy18" title="Population of the former Soviet republics — video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p><a href="https://youtu.be/MciXb5NLy18" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+</body></html>
