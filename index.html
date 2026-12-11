@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Population After the Soviet Union</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav><a href="index.html">Visualization</a> | <a href="documentation.html">Documentation</a></nav>
+  <header>
+    <h1>Population After the Soviet Union</h1>
+    <p class="author">Brooke Brooks</p>
+    <p>Compare the populations of the 15 former Soviet republics.</p>
+  </header>
+  <div class="buttons">
+    <button onclick="draw('1990')">1990</button>
+    <button onclick="draw('2000')">2000</button>
+    <button onclick="draw('2015')">2015</button>
+    <button onclick="draw('2023')">2023</button>
+    <p id="year">Population in 1990 (millions)</p>
+  </div>
+  <div id="chart"></div>
+  <p class="source">Source: <a href="https://databank.worldbank.org/Population-(total)/id/45071ccf">World Bank</a> | <a href="population.csv">CSV dataset</a></p>
+  <script src="d3.v3.min.js"></script>
+  <!-- CSV copy lets the chart work even when opened directly from Finder. -->
+  <script type="text/plain" id="csv">country,1990,2000,2015,2023
+Armenia,3552128,3221100,3004600,2964300
+Azerbaijan,7175200,8048600,9649341,10153958
+Belarus,10189348,9979610,9461076,9178298
+Estonia,1569174,1396985,1315407,1370286
+Georgia,4802000,4077131,3725276,3715483
+Kazakhstan,17154054,15501103,18084169,20330104
+Kyrgyzstan,4391236,4898362,6040036,7099750
+Latvia,2663151,2367550,1977527,1883710
+Lithuania,3697838,3499536,2911109,2871585
+Moldova,2977912,2924668,2835978,2457783
+Russia,147969406,146596869,144640716,143826130
+Tajikistan,5398768,6284735,8643840,10389799
+Turkmenistan,3760562,4582677,6215770,7364438
+Ukraine,52054092,49556660,45784896,37732836
+Uzbekistan,20464956,24787054,30749346,35652307</script>
+  <script>
+    // Parse the data and set up the chart.
+    var data = d3.csv.parse(document.getElementById('csv').textContent.trim());
+    var x = d3.scale.linear().domain([0, 150]).range([0, 550]);
+    var y = d3.scale.ordinal().domain(data.map(function(d) { return d.country; }))
+      .rangeRoundBands([0, 330], 0.2);
+    var svg = d3.select('#chart').append('svg').attr('width', 680).attr('height', 370)
+      .append('g').attr('transform', 'translate(110, 8)');
+    svg.append('g').attr('class', 'axis').call(d3.svg.axis().scale(y).orient('left'));
+    svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,330)')
+      .call(d3.svg.axis().scale(x).orient('bottom').ticks(6));
+
+    // Create one bar per country.
+    var bars = svg.selectAll('rect').data(data).enter().append('rect')
+      .attr('y', function(d) { return y(d.country); })
+      .attr('height', y.rangeBand()).attr('fill', 'steelblue');
+    bars.append('title');
+
+    // Change bar lengths when a year button is clicked.
+    function draw(year) {
+      bars.attr('width', function(d) { return x(+d[year] / 1000000); });
+      bars.select('title').text(function(d) { return d.country + ': ' + d3.format(',')( +d[year]); });
+      d3.select('#year').text('Population in ' + year + ' (millions)');
+      d3.selectAll('button').attr('aria-pressed', function() { return this.textContent === year; });
+    }
+    draw('1990');
+  </script>
+</body>
+</html>
